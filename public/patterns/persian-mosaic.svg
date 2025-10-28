@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <defs>
+    <!-- Color palette -->
+    <style>
+      .outline { fill:none; stroke:#6c8f76; stroke-width:2; }
+      .vine { fill:none; stroke:#8fb29a; stroke-width:1.2; stroke-linecap:round; stroke-linejoin:round; }
+      .petal { fill:#dbe7df; stroke:#6c8f76; stroke-width:0.8; }
+      .accent { fill:#8fb29a; }
+    </style>
+  </defs>
+
+  <!-- Hexagon frame -->
+  <polygon class="outline" points="100,10 180,55 180,145 100,190 20,145 20,55"/>
+
+  <!-- Central rosette -->
+  <circle cx="100" cy="100" r="16" class="petal"/>
+  <path d="M100 84 Q104 92 112 92 Q104 100 112 108 Q104 108 100 116 Q96 108 88 108 Q96 100 88 92 Q96 92 100 84" class="vine"/>
+
+  <!-- Secondary petals -->
+  <circle cx="100" cy="60" r="8" class="petal"/>
+  <circle cx="100" cy="140" r="8" class="petal"/>
+  <circle cx="60" cy="100" r="8" class="petal"/>
+  <circle cx="140" cy="100" r="8" class="petal"/>
+
+  <!-- Corner arabesques -->
+  <path d="M40 60 Q60 40 80 60 T120 60 Q140 40 160 60" class="vine"/>
+  <path d="M40 140 Q60 160 80 140 T120 140 Q140 160 160 140" class="vine"/>
+  <path d="M60 40 Q40 60 60 80 T60 120 Q40 140 60 160" class="vine"/>
+  <path d="M140 40 Q160 60 140 80 T140 120 Q160 140 140 160" class="vine"/>
+
+  <!-- Accent stars -->
+  <circle cx="70" cy="70" r="3" class="accent"/>
+  <circle cx="130" cy="70" r="3" class="accent"/>
+  <circle cx="70" cy="130" r="3" class="accent"/>
+  <circle cx="130" cy="130" r="3" class="accent"/>
+</svg>

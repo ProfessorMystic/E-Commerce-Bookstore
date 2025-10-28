@@ -1,26 +1,74 @@
 @import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
+/* ---------------- ROOT COLORS ---------------- */
+/* Dark beige + sage green */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #e6d8b6;   /* Dark beige background */
+  --foreground: #7ba585;   /* Balanced sage green */
+  --card-bg: #f7f3e8;      /* Light beige for cards */
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ---------------- PAGE BACKGROUND ---------------- */
+html, body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans, Arial, Helvetica, sans-serif);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ---------------- HEADINGS ---------------- */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif, Georgia, serif);
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+/* ---------------- LINKS ---------------- */
+a {
+  color: var(--foreground);
+  transition: color 0.2s;
+}
+a:hover {
+  color: #5c816a; /* Darker sage for hover */
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--background);
+  background-image: url("/patterns/persian-mosaic.svg");
+  background-repeat: repeat;
+  background-size: 80px 80px;   /* smaller tiles = more dense */
+  background-position: top left;
+  background-attachment: fixed; /* wallpaper effect */
+  z-index: 0;                   /* push background behind all content */
 }
+
+/* Making sure content stays above the background */
+section, header, footer, .card, div {
+  position: relative;
+  z-index: 1;
+}
+
+/* Reusable button styles */
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center px-6 py-3 rounded-lg font-medium
+           transition shadow-md focus:outline-none;
+  }
+  .btn-primary {
+    @apply bg-[var(--foreground)] text-white hover:bg-green-700
+           focus:ring-2 focus:ring-green-800/30;
+  }
+  .btn-ghost {
+    /* Matches your home page vibe: white bg + green text + soft border */
+    @apply bg-white text-[var(--foreground)] border border-amber-200
+           hover:bg-amber-50 focus:ring-2 focus:ring-green-800/10;
+  }
+}
+

@@ -1,0 +1,88 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite" // you can switch to "postgresql" later if needed
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int        @id @default(autoincrement())
+  name      String
+  email     String     @unique
+  password  String     // hashed password
+  role      String     @default("USER") // USER | ADMIN
+  orders    Order[]
+  reviews   Review[]
+  wishlist  Wishlist[]
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt @default(now())
+}
+
+model Book {
+  id          Int        @id @default(autoincrement())
+  title       String
+  author      String
+  price       Float
+  stock       Int        @default(0)
+  genre       String?
+  description String?
+  coverUrl    String?    // image URL
+  reviews     Review[]
+  wishlist    Wishlist[]
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt @default(now())
+}
+
+model Review {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  bookId    Int
+  rating    Int
+  comment   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+  book Book @relation(fields: [bookId], references: [id])
+}
+
+model Wishlist {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  bookId    Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+  book Book @relation(fields: [bookId], references: [id])
+
+  @@unique([userId, bookId]) // ✅ Prevent duplicates
+}
+
+model Order {
+  id         Int      @id @default(autoincrement())
+  tracking   String   @unique
+  items      Json
+  total      Float
+  status     String   @default("Processing") // Processing | Shipped | Delivered
+
+  // customer info
+  name       String
+  email      String
+  address    String
+  country    String
+  postalCode String
+
+  // payment info
+  paymentIntentId String?
+  paymentStatus   String? // e.g., "paid", "failed"
+
+  // relation
+  userId     Int?
+  user       User?    @relation(fields: [userId], references: [id])
+
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt @default(now())
+}
